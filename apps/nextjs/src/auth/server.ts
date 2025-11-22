@@ -4,7 +4,7 @@ import { cache } from "react";
 import { headers } from "next/headers";
 import { nextCookies } from "better-auth/next-js";
 
-import { initAuth } from "@acme/auth";
+import { initAuth } from "@hive-media/auth";
 
 import { env } from "~/env";
 
@@ -19,8 +19,13 @@ export const auth = initAuth({
   baseUrl,
   productionUrl: `https://${env.VERCEL_PROJECT_PRODUCTION_URL ?? "turbo.t3.gg"}`,
   secret: env.AUTH_SECRET,
-  discordClientId: env.AUTH_DISCORD_ID,
-  discordClientSecret: env.AUTH_DISCORD_SECRET,
+  // Discord is optional - only pass if credentials exist
+  ...(env.AUTH_DISCORD_ID && env.AUTH_DISCORD_SECRET
+    ? {
+        discordClientId: env.AUTH_DISCORD_ID,
+        discordClientSecret: env.AUTH_DISCORD_SECRET,
+      }
+    : {}),
   extraPlugins: [nextCookies()],
 });
 

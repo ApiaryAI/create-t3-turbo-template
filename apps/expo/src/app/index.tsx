@@ -99,27 +99,125 @@ function CreatePost() {
 }
 
 function MobileAuth() {
-  const { data: session } = authClient.useSession();
+  const { data: session, isPending } = authClient.useSession();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [name, setName] = useState("");
+  const [isSignUp, setIsSignUp] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleSubmit = async () => {
+    setError(null);
+    setIsLoading(true);
+
+    try {
+      if (isSignUp) {
+        await authClient.signUp.email({
+          email,
+          password,
+          name: name || undefined,
+        });
+      } else {
+        await authClient.signIn.email({
+          email,
+          password,
+        });
+      }
+      // Reset form
+      setEmail("");
+      setPassword("");
+      setName("");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Authentication failed");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleSignOut = async () => {
+    await authClient.signOut();
+  };
+
+  if (isPending) {
+    return <Text className="text-foreground">Loading...</Text>;
+  }
+
+  if (session) {
+    return (
+      <View className="flex flex-col items-center gap-2">
+        <Text className="text-foreground pb-2 text-center text-xl font-semibold">
+          Hello, {session.user.name || session.user.email}
+        </Text>
+        <Pressable
+          onPress={handleSignOut}
+          className="bg-primary flex items-center rounded-sm p-2"
+        >
+          <Text>Sign Out</Text>
+        </Pressable>
+      </View>
+    );
+  }
 
   return (
-    <>
-      <Text className="text-foreground pb-2 text-center text-xl font-semibold">
-        {session?.user.name ? `Hello, ${session.user.name}` : "Not logged in"}
+    <View className="flex flex-col gap-3 mb-4">
+      <Text className="text-foreground text-center text-xl font-semibold">
+        {isSignUp ? "Sign Up" : "Sign In"}
       </Text>
+
+      {isSignUp && (
+        <TextInput
+          className="border-input bg-background text-foreground rounded-md border px-3 py-2"
+          value={name}
+          onChangeText={setName}
+          placeholder="Name"
+        />
+      )}
+
+      <TextInput
+        className="border-input bg-background text-foreground rounded-md border px-3 py-2"
+        value={email}
+        onChangeText={setEmail}
+        placeholder="Email"
+        keyboardType="email-address"
+        autoCapitalize="none"
+      />
+
+      <TextInput
+        className="border-input bg-background text-foreground rounded-md border px-3 py-2"
+        value={password}
+        onChangeText={setPassword}
+        placeholder="Password"
+        secureTextEntry
+      />
+
+      {error && (
+        <Text className="text-destructive text-sm">{error}</Text>
+      )}
+
       <Pressable
-        onPress={() =>
-          session
-            ? authClient.signOut()
-            : authClient.signIn.social({
-                provider: "discord",
-                callbackURL: "/",
-              })
-        }
+        onPress={handleSubmit}
+        disabled={isLoading}
         className="bg-primary flex items-center rounded-sm p-2"
       >
-        <Text>{session ? "Sign Out" : "Sign In With Discord"}</Text>
+        <Text>
+          {isLoading ? "Loading..." : isSignUp ? "Sign Up" : "Sign In"}
+        </Text>
       </Pressable>
-    </>
+
+      <Pressable
+        onPress={() => {
+          setIsSignUp(!isSignUp);
+          setError(null);
+        }}
+      >
+        <Text className="text-muted-foreground text-sm text-center">
+          {isSignUp
+            ? "Already have an account? Sign in"
+            : "Don't have an account? Sign up"}
+        </Text>
+      </Pressable>
+    </View>
   );
 }
 

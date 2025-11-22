@@ -1,4 +1,5 @@
 import { createJiti } from "jiti";
+import { withGluestackUI } from "@gluestack/ui-next-adapter";
 
 const jiti = createJiti(import.meta.url);
 
@@ -9,15 +10,15 @@ await jiti.import("./src/env");
 const config = {
   /** Enables hot reloading for local packages without a build step */
   transpilePackages: [
-    "@acme/api",
-    "@acme/auth",
-    "@acme/db",
-    "@acme/ui",
-    "@acme/validators",
+    "@hive-media/api",
+    "@hive-media/auth",
+    "@hive-media/db",
+    "@hive-media/ui",
+    "@hive-media/validators",
   ],
 
   /** We already do linting and typechecking as separate tasks in CI */
   typescript: { ignoreBuildErrors: true },
 };
 
-export default config;
+export default withGluestackUI(config);

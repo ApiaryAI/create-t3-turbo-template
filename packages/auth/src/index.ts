@@ -4,7 +4,7 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { oAuthProxy } from "better-auth/plugins";
 
-import { db } from "@acme/db/client";
+import { db } from "@hive-media/db/client";
 
 export function initAuth<
   TExtraPlugins extends BetterAuthPlugin[] = [],
@@ -12,9 +12,9 @@ export function initAuth<
   baseUrl: string;
   productionUrl: string;
   secret: string | undefined;
-
-  discordClientId: string;
-  discordClientSecret: string;
+  // Discord is now optional
+  discordClientId?: string;
+  discordClientSecret?: string;
   extraPlugins?: TExtraPlugins;
 }) {
   const config = {
@@ -23,6 +23,12 @@ export function initAuth<
     }),
     baseURL: options.baseUrl,
     secret: options.secret,
+    
+    // Enable email & password authentication
+    emailAndPassword: {
+      enabled: true,
+    },
+    
     plugins: [
       oAuthProxy({
         productionURL: options.productionUrl,
@@ -30,13 +36,20 @@ export function initAuth<
       expo(),
       ...(options.extraPlugins ?? []),
     ],
+    
+    // Only add Discord if credentials are provided
     socialProviders: {
-      discord: {
-        clientId: options.discordClientId,
-        clientSecret: options.discordClientSecret,
-        redirectURI: `${options.productionUrl}/api/auth/callback/discord`,
-      },
+      ...(options.discordClientId && options.discordClientSecret
+        ? {
+            discord: {
+              clientId: options.discordClientId,
+              clientSecret: options.discordClientSecret,
+              redirectURI: `${options.productionUrl}/api/auth/callback/discord`,
+            },
+          }
+        : {}),
     },
+    
     trustedOrigins: ["expo://"],
     onAPIError: {
       onError(error, ctx) {

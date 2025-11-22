@@ -1,5 +1,5 @@
 {
-  "name": "@acme/tsconfig",
+  "name": "@hive-media/tsconfig",
   "private": true,
   "files": [
     "*.json"
