@@ -17,9 +17,15 @@ export const getBaseUrl = () => {
   const localhost = debuggerHost?.split(":")[0];
 
   if (!localhost) {
-    // return "https://turbo.t3.gg";
+    // Fallback to localhost when running in web mode or when hostUri is not available
+    if (typeof window !== "undefined") {
+      // Running in web browser
+      return "http://localhost:3000";
+    }
+    // For native, you might want to manually set your IP address here
+    // return "http://192.168.1.XXX:3000"; // Replace XXX with your local IP
     throw new Error(
-      "Failed to get localhost. Please point to your production server.",
+      "Failed to get localhost. Please point to your production server or set your local IP address.",
     );
   }
   return `http://${localhost}:3000`;

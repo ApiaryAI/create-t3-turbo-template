@@ -19,8 +19,11 @@ export const auth = initAuth({
   baseUrl,
   productionUrl: `https://${env.VERCEL_PROJECT_PRODUCTION_URL ?? "turbo.t3.gg"}`,
   secret: env.AUTH_SECRET,
-  // Discord is optional - only pass if credentials exist
-  ...(env.AUTH_DISCORD_ID && env.AUTH_DISCORD_SECRET
+  // Discord is optional - only pass if credentials exist and are not empty
+  ...(env.AUTH_DISCORD_ID &&
+  env.AUTH_DISCORD_SECRET &&
+  env.AUTH_DISCORD_ID !== "" &&
+  env.AUTH_DISCORD_SECRET !== ""
     ? {
         discordClientId: env.AUTH_DISCORD_ID,
         discordClientSecret: env.AUTH_DISCORD_SECRET,
