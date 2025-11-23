@@ -19,7 +19,7 @@ import React, {
   useState,
 } from 'react';
 import { Pressable, Text } from 'react-native';
-import { cssInterop } from 'nativewind';
+import { cssInterop } from '@hive-media/ui/compat/cssInterop';
 import { tva } from '@gluestack-ui/utils/nativewind-utils';
 
 const bottomSheetBackdropStyle = tva({

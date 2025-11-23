@@ -7,7 +7,7 @@ import {
   withStyleContext,
   useStyleContext,
 } from '@gluestack-ui/utils/nativewind-utils';
-import { cssInterop } from 'nativewind';
+import { cssInterop } from '@hive-media/ui/compat/cssInterop';
 import type { VariantProps } from '@gluestack-ui/utils/nativewind-utils';
 import { PrimitiveIcon, UIIcon } from '@gluestack-ui/core/icon/creator';
 
@@ -219,7 +219,8 @@ const FormControlLabelAstrick = React.forwardRef<
   React.ComponentRef<typeof Text>,
   IFormControlLabelAstrickProps
 >(function FormControlLabelAstrick({ className, ...props }, ref) {
-  const { size: parentSize } = useStyleContext(SCOPE);
+  const context = useStyleContext(SCOPE);
+  const { size: parentSize } = context || { size: 'md' };
 
   return (
     <Text
@@ -300,7 +301,8 @@ const FormControlErrorText = React.forwardRef<
   React.ComponentRef<typeof UIFormControl.Error.Text>,
   IFormControlErrorTextProps
 >(function FormControlErrorText({ className, size, ...props }, ref) {
-  const { size: parentSize } = useStyleContext(SCOPE);
+  const context = useStyleContext(SCOPE);
+  const { size: parentSize } = context || { size: 'md' };
   return (
     <UIFormControl.Error.Text
       className={formControlErrorTextStyle({
@@ -326,7 +328,8 @@ const FormControlErrorIcon = React.forwardRef<
   React.ComponentRef<typeof UIFormControl.Error.Icon>,
   IFormControlErrorIconProps
 >(function FormControlErrorIcon({ className, size, ...props }, ref) {
-  const { size: parentSize } = useStyleContext(SCOPE);
+  const context = useStyleContext(SCOPE);
+  const { size: parentSize } = context || { size: 'md' };
 
   if (typeof size === 'number') {
     return (
@@ -386,7 +389,8 @@ const FormControlLabelText = React.forwardRef<
   React.ComponentRef<typeof UIFormControl.Label.Text>,
   IFormControlLabelTextProps
 >(function FormControlLabelText({ className, size, ...props }, ref) {
-  const { size: parentSize } = useStyleContext(SCOPE);
+  const context = useStyleContext(SCOPE);
+  const { size: parentSize } = context || { size: 'md' };
 
   return (
     <UIFormControl.Label.Text
@@ -430,7 +434,8 @@ const FormControlHelperText = React.forwardRef<
   React.ComponentRef<typeof UIFormControl.Helper.Text>,
   IFormControlHelperTextProps
 >(function FormControlHelperText({ className, size, ...props }, ref) {
-  const { size: parentSize } = useStyleContext(SCOPE);
+  const context = useStyleContext(SCOPE);
+  const { size: parentSize } = context || { size: 'md' };
 
   return (
     <UIFormControl.Helper.Text

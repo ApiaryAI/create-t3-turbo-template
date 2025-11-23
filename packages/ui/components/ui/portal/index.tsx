@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import { Overlay } from '@gluestack-ui/core/overlay/creator';
-import { cssInterop } from 'nativewind';
+import { cssInterop } from '@hive-media/ui/compat/cssInterop';
 
 cssInterop(Overlay, { className: 'style' });
 

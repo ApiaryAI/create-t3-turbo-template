@@ -1,0 +1,31 @@
+diff --git a/lib/esm/hooks/use-break-point-value/index.js b/lib/esm/hooks/use-break-point-value/index.js
+index eb210bd7ccc0e5019bf5fd73ad6a2e09e572bf3f..788e321d0ae9a12800474a158159fc3d2d92cc16 100644
+--- a/lib/esm/hooks/use-break-point-value/index.js
++++ b/lib/esm/hooks/use-break-point-value/index.js
+@@ -1,8 +1,23 @@
+ import { Dimensions, useWindowDimensions } from 'react-native';
+ import { useEffect, useState } from 'react';
+-import resolveConfig from 'tailwindcss/resolveConfig';
+-import * as tailwindConfig from '../../tailwind.config';
+-const TailwindTheme = resolveConfig(tailwindConfig);
++// Tailwind CSS v4 compatibility shim - resolveConfig was removed in v4
++// Use the package's own tailwind.config.js breakpoints
++import tailwindConfig from '../../tailwind.config';
++function resolveConfigShim() {
++  // Extract screens from the config directly (Tailwind v4 compatible)
++  return {
++    theme: {
++      screens: tailwindConfig.theme?.screens || {
++        sm: '480px',
++        md: '768px',
++        lg: '976px',
++        xl: '1440px',
++      },
++    },
++  };
++}
++const resolveConfig = resolveConfigShim;
++const TailwindTheme = resolveConfig();
+ const screenSize = TailwindTheme.theme.screens;
+ const resolveScreenWidth = {
+     default: 0,

@@ -7,7 +7,7 @@ import {
   useStyleContext,
 } from '@gluestack-ui/utils/nativewind-utils';
 
-import { cssInterop } from 'nativewind';
+import { cssInterop } from '@hive-media/ui/compat/cssInterop';
 import type { VariantProps } from '@gluestack-ui/utils/nativewind-utils';
 import {
   Motion,

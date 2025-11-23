@@ -1,6 +1,6 @@
 "use client";
 
-import { Button as GluestackButton, ButtonText } from "@gluestack-ui/themed";
+import { Button as GluestackButton, ButtonText } from "../components/ui/button";
 
 export interface ButtonProps extends Omit<React.ComponentProps<typeof GluestackButton>, "children"> {
   variant?: "solid" | "outline" | "link" | "ghost";

@@ -1,16 +1,16 @@
 "use client";
 
 import * as React from "react";
-import { DesktopIcon, MoonIcon, SunIcon } from "@radix-ui/react-icons";
+import { Monitor } from "lucide-react-native";
 import * as z from "zod/v4";
 
 import { Button } from "./button";
+import { SunIcon, MoonIcon } from "../components/ui/icon";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "./dropdown-menu";
+  Menu,
+  MenuItem,
+  MenuItemLabel,
+} from "../components/ui/menu";
 
 const ThemeModeSchema = z.enum(["light", "dark", "auto"]);
 
@@ -155,30 +155,33 @@ export function ThemeToggle() {
   const { setTheme } = useTheme();
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
+    <Menu
+      trigger={(_props: React.ComponentProps<typeof Button>) => (
         <Button
           variant="outline"
-          size="icon"
+          size="sm"
           className="[&>svg]:absolute [&>svg]:size-5 [&>svg]:scale-0"
+          {..._props}
         >
-          <SunIcon className="light:scale-100! auto:scale-0!" />
-          <MoonIcon className="auto:scale-0! dark:scale-100!" />
-          <DesktopIcon className="auto:scale-100!" />
+          <SunIcon className="light:scale-100! auto:scale-0!" size="md" />
+          <MoonIcon className="auto:scale-0! dark:scale-100!" size="md" />
+          <span className="auto:scale-100! hidden auto:block">
+            <Monitor size={20} />
+          </span>
           <span className="sr-only">Toggle theme</span>
         </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => setTheme("light")}>
-          Light
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("dark")}>
-          Dark
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("auto")}>
-          System
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+      )}
+      placement="bottom right"
+    >
+      <MenuItem onPress={() => setTheme("light")}>
+        <MenuItemLabel>Light</MenuItemLabel>
+      </MenuItem>
+      <MenuItem onPress={() => setTheme("dark")}>
+        <MenuItemLabel>Dark</MenuItemLabel>
+      </MenuItem>
+      <MenuItem onPress={() => setTheme("auto")}>
+        <MenuItemLabel>System</MenuItemLabel>
+      </MenuItem>
+    </Menu>
   );
 }

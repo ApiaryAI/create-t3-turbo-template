@@ -1,6 +1,6 @@
 "use client";
 
-import { Input as GluestackInput, InputField } from "@gluestack-ui/themed";
+import { Input as GluestackInput, InputField } from "../components/ui/input";
 
 export interface InputProps extends Omit<React.ComponentProps<typeof GluestackInput>, "children"> {
   type?: string;
