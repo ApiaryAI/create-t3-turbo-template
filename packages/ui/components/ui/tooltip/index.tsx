@@ -10,7 +10,7 @@ import {
   AnimatePresence,
   MotionComponentProps,
 } from '@legendapp/motion';
-import { cssInterop } from '@hive-media/ui/compat/cssInterop';
+import { cssInterop } from '@acme/ui/compat/cssInterop';
 
 type IMotionViewProps = React.ComponentProps<typeof View> &
   MotionComponentProps<typeof View, ViewStyle, unknown, unknown, unknown>;

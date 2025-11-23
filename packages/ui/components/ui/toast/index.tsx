@@ -3,7 +3,7 @@ import React from 'react';
 import { createToastHook } from '@gluestack-ui/core/toast/creator';
 import { AccessibilityInfo, Text, View, ViewStyle } from 'react-native';
 import { tva } from '@gluestack-ui/utils/nativewind-utils';
-import { cssInterop } from '@hive-media/ui/compat/cssInterop';
+import { cssInterop } from '@acme/ui/compat/cssInterop';
 import {
   Motion,
   AnimatePresence,

@@ -7,19 +7,19 @@ import {
   useSuspenseQuery,
 } from "@tanstack/react-query";
 
-import type { RouterOutputs } from "@hive-media/api";
-import { CreatePostSchema } from "@hive-media/db/schema";
-import { cn } from "@hive-media/ui";
-import { Button } from "@hive-media/ui/button";
+import type { RouterOutputs } from "@acme/api";
+import { CreatePostSchema } from "@acme/db/schema";
+import { cn } from "@acme/ui";
+import { Button } from "@acme/ui/button";
 import {
   Field,
   FieldContent,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@hive-media/ui/field";
-import { Input } from "@hive-media/ui/input";
-import { toast } from "@hive-media/ui/toast";
+} from "@acme/ui/field";
+import { Input } from "@acme/ui/input";
+import { toast } from "@acme/ui/toast";
 
 import { useTRPC } from "~/trpc/react";
 

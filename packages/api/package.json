@@ -1,5 +1,5 @@
 {
-  "name": "@hive-media/api",
+  "name": "@acme/api",
   "private": true,
   "type": "module",
   "exports": {
@@ -18,20 +18,20 @@
     "typecheck": "tsc --noEmit --emitDeclarationOnly false"
   },
   "dependencies": {
-    "@hive-media/auth": "workspace:*",
-    "@hive-media/db": "workspace:*",
-    "@hive-media/validators": "workspace:*",
+    "@acme/auth": "workspace:*",
+    "@acme/db": "workspace:*",
+    "@acme/validators": "workspace:*",
     "@trpc/server": "catalog:",
     "superjson": "2.2.3",
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@hive-media/eslint-config": "workspace:*",
-    "@hive-media/prettier-config": "workspace:*",
-    "@hive-media/tsconfig": "workspace:*",
+    "@acme/eslint-config": "workspace:*",
+    "@acme/prettier-config": "workspace:*",
+    "@acme/tsconfig": "workspace:*",
     "eslint": "catalog:",
     "prettier": "catalog:",
     "typescript": "catalog:"
   },
-  "prettier": "@hive-media/prettier-config"
+  "prettier": "@acme/prettier-config"
 }

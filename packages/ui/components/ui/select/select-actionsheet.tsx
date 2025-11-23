@@ -16,7 +16,7 @@ import { PrimitiveIcon, UIIcon } from '@gluestack-ui/core/icon/creator';
 import { tva } from '@gluestack-ui/utils/nativewind-utils';
 import type { VariantProps } from '@gluestack-ui/utils/nativewind-utils';
 import { withStyleContext } from '@gluestack-ui/utils/nativewind-utils';
-import { cssInterop } from '@hive-media/ui/compat/cssInterop';
+import { cssInterop } from '@acme/ui/compat/cssInterop';
 import {
   Motion,
   AnimatePresence,

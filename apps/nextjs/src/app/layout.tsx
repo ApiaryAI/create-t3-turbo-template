@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
-import { cn, GluestackProvider } from "@hive-media/ui";
-import { ThemeProvider, ThemeToggle } from "@hive-media/ui/theme";
-import { Toaster } from "@hive-media/ui/toast";
+import { cn, GluestackProvider } from "@acme/ui";
+import { ThemeProvider, ThemeToggle } from "@acme/ui/theme";
+import { Toaster } from "@acme/ui/toast";
 
 import { env } from "~/env";
 import { TRPCReactProvider } from "~/trpc/react";

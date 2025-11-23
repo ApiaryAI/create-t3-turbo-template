@@ -1,5 +1,5 @@
 {
-  "name": "@hive-media/prettier-config",
+  "name": "@acme/prettier-config",
   "private": true,
   "type": "module",
   "exports": {
@@ -16,9 +16,9 @@
     "prettier-plugin-tailwindcss": "^0.7.1"
   },
   "devDependencies": {
-    "@hive-media/tsconfig": "workspace:*",
+    "@acme/tsconfig": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:"
   },
-  "prettier": "@hive-media/prettier-config"
+  "prettier": "@acme/prettier-config"
 }

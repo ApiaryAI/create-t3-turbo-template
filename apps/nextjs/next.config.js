@@ -10,11 +10,11 @@ await jiti.import("./src/env");
 const config = {
   /** Enables hot reloading for local packages without a build step */
   transpilePackages: [
-    "@hive-media/api",
-    "@hive-media/auth",
-    "@hive-media/db",
-    "@hive-media/ui",
-    "@hive-media/validators",
+    "@acme/api",
+    "@acme/auth",
+    "@acme/db",
+    "@acme/ui",
+    "@acme/validators",
     "@expo/html-elements", // Required for Gluestack UI compatibility
     "nativewind", // Required for Gluestack UI v3 styling
     "react-native-css-interop", // Required for NativeWind CSS interop

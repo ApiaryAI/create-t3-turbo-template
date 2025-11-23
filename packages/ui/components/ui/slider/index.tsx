@@ -9,7 +9,7 @@ import {
   useStyleContext,
 } from '@gluestack-ui/utils/nativewind-utils';
 import type { VariantProps } from '@gluestack-ui/utils/nativewind-utils';
-import { cssInterop } from '@hive-media/ui/compat/cssInterop';
+import { cssInterop } from '@acme/ui/compat/cssInterop';
 
 const SCOPE = 'SLIDER';
 const Root = withStyleContext(View, SCOPE);

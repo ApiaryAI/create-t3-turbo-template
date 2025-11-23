@@ -1,5 +1,5 @@
 {
-  "name": "@hive-media/auth",
+  "name": "@acme/auth",
   "private": true,
   "type": "module",
   "exports": {
@@ -18,19 +18,19 @@
   },
   "dependencies": {
     "@better-auth/expo": "catalog:",
-    "@hive-media/db": "workspace:*",
+    "@acme/db": "workspace:*",
     "@t3-oss/env-core": "^0.13.8",
     "better-auth": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
     "@better-auth/cli": "catalog:",
-    "@hive-media/eslint-config": "workspace:*",
-    "@hive-media/prettier-config": "workspace:*",
-    "@hive-media/tsconfig": "workspace:*",
+    "@acme/eslint-config": "workspace:*",
+    "@acme/prettier-config": "workspace:*",
+    "@acme/tsconfig": "workspace:*",
     "eslint": "catalog:",
     "prettier": "catalog:",
     "typescript": "catalog:"
   },
-  "prettier": "@hive-media/prettier-config"
+  "prettier": "@acme/prettier-config"
 }

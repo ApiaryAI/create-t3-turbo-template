@@ -1,5 +1,5 @@
 {
-  "name": "@hive-media/expo",
+  "name": "@acme/expo",
   "private": true,
   "main": "index.ts",
   "scripts": {
@@ -44,16 +44,16 @@
     "superjson": "2.2.3"
   },
   "devDependencies": {
-    "@hive-media/api": "workspace:*",
-    "@hive-media/eslint-config": "workspace:*",
-    "@hive-media/prettier-config": "workspace:*",
-    "@hive-media/tailwind-config": "workspace:*",
-    "@hive-media/tsconfig": "workspace:*",
+    "@acme/api": "workspace:*",
+    "@acme/eslint-config": "workspace:*",
+    "@acme/prettier-config": "workspace:*",
+    "@acme/tailwind-config": "workspace:*",
+    "@acme/tsconfig": "workspace:*",
     "@types/react": "catalog:react19",
     "eslint": "catalog:",
     "prettier": "catalog:",
     "tailwindcss": "catalog:",
     "typescript": "catalog:"
   },
-  "prettier": "@hive-media/prettier-config"
+  "prettier": "@acme/prettier-config"
 }

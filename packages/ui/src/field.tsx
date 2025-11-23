@@ -4,9 +4,9 @@ import { useMemo } from "react";
 import { tva } from "@gluestack-ui/utils/nativewind-utils";
 import type { VariantProps } from "@gluestack-ui/utils/nativewind-utils";
 
-import { cn } from "@hive-media/ui";
-import { Label } from "@hive-media/ui/label";
-import { Separator } from "@hive-media/ui/separator";
+import { cn } from "@acme/ui";
+import { Label } from "@acme/ui/label";
+import { Separator } from "@acme/ui/separator";
 
 export function FieldSet({
   className,

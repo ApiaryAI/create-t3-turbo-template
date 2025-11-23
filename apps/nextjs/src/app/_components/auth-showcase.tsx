@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@hive-media/ui/button";
-import { Input } from "@hive-media/ui/input";
-import { Label } from "@hive-media/ui/label";
+import { Button } from "@acme/ui/button";
+import { Input } from "@acme/ui/input";
+import { Label } from "@acme/ui/label";
 import { authClient } from "~/auth/client";
 
 export function AuthShowcase() {
