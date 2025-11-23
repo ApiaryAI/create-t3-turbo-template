@@ -1,16 +1,16 @@
 "use client";
 
 import * as React from "react";
-import { Monitor } from "lucide-react-native";
+import { Monitor, Moon, Sun } from "lucide-react-native";
 import * as z from "zod/v4";
 
 import { Button } from "./button";
-import { SunIcon, MoonIcon } from "../components/ui/icon";
 import {
-  Menu,
-  MenuItem,
-  MenuItemLabel,
-} from "../components/ui/menu";
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "./dropdown-menu";
 
 const ThemeModeSchema = z.enum(["light", "dark", "auto"]);
 
@@ -152,36 +152,36 @@ export function useTheme() {
 }
 
 export function ThemeToggle() {
-  const { setTheme } = useTheme();
+  const { setTheme, themeMode, resolvedTheme } = useTheme();
 
   return (
-    <Menu
-      trigger={(_props: React.ComponentProps<typeof Button>) => (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
         <Button
           variant="outline"
           size="sm"
-          className="[&>svg]:absolute [&>svg]:size-5 [&>svg]:scale-0"
-          {..._props}
         >
-          <SunIcon className="light:scale-100! auto:scale-0!" size="md" />
-          <MoonIcon className="auto:scale-0! dark:scale-100!" size="md" />
-          <span className="auto:scale-100! hidden auto:block">
+          {themeMode === "auto" ? (
             <Monitor size={20} />
-          </span>
+          ) : resolvedTheme === "dark" ? (
+            <Moon size={20} />
+          ) : (
+            <Sun size={20} />
+          )}
           <span className="sr-only">Toggle theme</span>
         </Button>
-      )}
-      placement="bottom right"
-    >
-      <MenuItem onPress={() => setTheme("light")}>
-        <MenuItemLabel>Light</MenuItemLabel>
-      </MenuItem>
-      <MenuItem onPress={() => setTheme("dark")}>
-        <MenuItemLabel>Dark</MenuItemLabel>
-      </MenuItem>
-      <MenuItem onPress={() => setTheme("auto")}>
-        <MenuItemLabel>System</MenuItemLabel>
-      </MenuItem>
-    </Menu>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem onClick={() => setTheme("light")}>
+          Light
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setTheme("dark")}>
+          Dark
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setTheme("auto")}>
+          System
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
